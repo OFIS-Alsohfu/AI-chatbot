@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMOTAKAMEL AI - Smart Business Analytics</title>
+    <link rel="icon" type="image/jpeg" href="https://static.wixstatic.com/media/a6009c_6918568cd3074a79a9a9f9fbf7c36e81~mv2.jpg/v1/fill/w_230,h_188,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YOUTUBE%20LOGO.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- DOMPurify for XSS protection -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <style>
+        :root {
+            --orange-50: #fff7ed;
+            --orange-100: #ffedd5;
+            --orange-200: #fed7aa;
+            --orange-300: #fdba74;
+            --orange-400: #fb923c;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --orange-700: #c2410c;
+            --white: #ffffff;
+            --gray-50: #fafafa;
+            --gray-100: #f4f4f5;
+            --gray-200: #e4e4e7;
+            --gray-300: #d4d4d8;
+            --gray-400: #a1a1aa;
+            --gray-500: #71717a;
+            --gray-600: #52525b;
+            --gray-700: #3f3f46;
+            --gray-800: #27272a;
+            --gray-900: #18181b;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --sidebar-width: 260px;
+            --sidebar-collapsed: 68px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+        /* ============================================================ */
+        /* LOGIN PAGE STYLES */
+        /* ============================================================ */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--orange-600) 0%, var(--orange-700) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .login-page::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .login-branding {
+            flex: 1;
+            color: var(--white);
+            max-width: 500px;
+        }
+        .login-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .login-logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .login-logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .login-headline {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .login-subheadline {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        .login-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .login-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            opacity: 0.95;
+        }
+        .login-feature-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .login-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        .login-card-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-card-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            margin: 0 auto 16px;
+            box-shadow: var(--shadow-lg);
+        }
+        .login-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        .login-card-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--gray-50);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--orange-500);
+            background: var(--white);
+            box-shadow: 0 0 0 4px var(--orange-50);
+        }
+        .form-input::placeholder {
+            color: var(--gray-400);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--orange-500) 0%, var(--orange-600) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(249, 115, 22, 0.4);
+        }
+        .login-btn:active { transform: translateY(0); }
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .login-btn-spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        .login-btn.loading .login-btn-spinner { display: block; }
+        .login-btn.loading .login-btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .login-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        .login-error.show { display: flex; }
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+        .login-footer-text {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .login-footer-text a {
+            color: var(--orange-600);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+                padding: 24px;
+                gap: 40px;
+            }
+            .login-branding { text-align: center; max-width: 100%; }
+            .login-headline { font-size: 32px; }
+            .login-features { display: none; }
+            .login-card { padding: 32px 24px; }
+        }
+
+        /* ============================================================ */
+        /* CHATBOT STYLES */
+        /* ============================================================ */
+        .app-container { display: none; height: 100vh; }
+        .app-container.show { display: flex; }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-collapsed);
+            background: linear-gradient(180deg, var(--orange-600) 0%, var(--orange-700) 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+            z-index: 10;
+        }
+        .sidebar.collapsed { width: var(--sidebar-collapsed); }
+        .toggle-btn {
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+        .toggle-btn:hover { background: var(--orange-50); }
+        .toggle-btn svg { width: 12px; height: 12px; color: var(--gray-600); }
+        
+        .sidebar-header { padding: 24px 20px 32px; text-align: center; }
+        .sidebar.collapsed .sidebar-header { padding: 20px 10px; }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .logo-text {
+            color: var(--white);
+            font-weight: 800;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+        .sidebar.collapsed .logo-text { opacity: 0; width: 0; }
+        .tagline { color: var(--orange-100); font-size: 14px; transition: var(--transition); }
+        .sidebar.collapsed .tagline { opacity: 0; height: 0; }
+        
+        .nav-section { padding: 0 20px; margin-bottom: 24px; }
+        .sidebar.collapsed .nav-section { padding: 0 10px; }
+        .nav-title {
+            color: var(--orange-100);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        .sidebar.collapsed .nav-title { opacity: 0; height: 0; margin: 0; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--orange-100);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 4px;
+        }
+        .sidebar.collapsed .nav-item { justify-content: center; padding: 12px; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        .nav-item.active { background: var(--white); color: var(--orange-600); }
+        .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-text { transition: var(--transition); }
+        .sidebar.collapsed .nav-text { opacity: 0; width: 0; }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar.collapsed .sidebar-footer { padding: 20px 10px; }
+        .user-info { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .user-name { color: white; font-size: 14px; font-weight: 600; transition: var(--transition); }
+        .sidebar.collapsed .user-name { opacity: 0; width: 0; }
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: var(--orange-100);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+        .logout-btn svg { width: 16px; height: 16px; }
+        .sidebar.collapsed .logout-text { display: none; }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border-radius: 24px 0 0 24px;
+            box-shadow: var(--shadow-xl);
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .chat-title { display: flex; align-items: center; gap: 12px; }
+        .chat-title h2 { font-size: 18px; font-weight: 700; }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            background: var(--orange-50);
+            color: var(--orange-600);
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .status-indicator.offline { background: #fef2f2; color: #ef4444; }
+        .status-indicator.connecting { background: #fef3c7; color: #d97706; }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+        .action-btn {
+            background: var(--gray-100);
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .action-btn:hover { background: var(--gray-200); }
+        .action-btn svg { width: 16px; height: 16px; color: var(--gray-600); }
+
+        .kpis-container {
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--orange-50);
+        }
+        .kpis-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 12px;
+        }
+        .kpis-toggle {
+            margin-left: auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 10px;
+            color: var(--gray-500);
+        }
+        .kpis-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .kpis-grid.collapsed { max-height: 0; margin-top: 0; opacity: 0; }
+        .kpi-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 140px;
+        }
+        .kpi-card:hover {
+            border-color: var(--orange-400);
+            background: var(--orange-50);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-icon { font-size: 20px; flex-shrink: 0; }
+        .kpi-info { overflow: hidden; }
+        .kpi-name-ar {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 1px;
+            direction: rtl;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .kpi-name-en {
+            font-size: 10px;
+            color: var(--gray-500);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+        }
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .message.user { flex-direction: row-reverse; }
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 600;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        .message.assistant .message-avatar { background: var(--orange-100); color: var(--orange-600); }
+        .message.user .message-avatar { background: var(--gray-800); color: var(--white); }
+        .message-content { max-width: 75%; }
+        .message.user .message-content { text-align: right; }
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+        .message.assistant .message-bubble { background: var(--gray-100); color: var(--gray-800); border-bottom-left-radius: 4px; }
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+            color: var(--white);
+            border-bottom-right-radius: 4px;
+        }
+        .message-time { font-size: 11px; color: var(--gray-400); margin-top: 6px; }
+        .message.user .message-time { text-align: right; }
+        .typing-indicator { display: flex; gap: 4px; padding: 4px 0; }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0.6); } 40% { transform: scale(1); } }
+        
+        .welcome-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange-500);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .welcome-icon svg { width: 40px; height: 40px; color: var(--white); }
+        .welcome-title { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+        .welcome-subtitle { color: var(--gray-500); font-size: 15px; max-width: 400px; }
+
+        .chat-input-container { padding: 20px 24px; border-top: 1px solid var(--gray-200); }
+        .input-wrapper {
+            position: relative;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+        .input-wrapper:focus-within { border-color: var(--orange-400); box-shadow: 0 0 0 3px var(--orange-50); }
+        .message-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 16px 60px 16px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            min-height: 20px;
+            max-height: 100px;
+        }
+        .message-input::placeholder { color: var(--gray-400); }
+        .input-actions { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .send-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--orange-500);
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .send-btn.active { opacity: 1; pointer-events: auto; }
+        .send-btn:hover { background: var(--orange-600); }
+        .send-btn.loading svg { animation: spin 1s linear infinite; }
+        .send-btn svg { width: 18px; height: 18px; }
+
+        .no-webhook-msg {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px;
+        }
+        .no-webhook-msg h3 { color: #92400e; margin-bottom: 8px; }
+        .no-webhook-msg p { color: #a16207; font-size: 14px; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 14px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { background: #ef4444; }
+        .toast.success { background: #10b981; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================================ -->
+    <!-- LOGIN PAGE -->
+    <!-- ============================================================ -->
+    <div class="login-page" id="login-page">
+        <div class="login-container">
+            <div class="login-branding">
+                <div class="login-logo">
+                    <img src="https://static.wixstatic.com/media/a6009c_6918568cd3074a79a9a9f9fbf7c36e81~mv2.jpg/v1/fill/w_230,h_188,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YOUTUBE%20LOGO.jpg" alt="ALMOTAKAMEL">
+                    <span class="login-logo-text">ALMOTAKAMEL</span>
+                </div>
+                <h1 class="login-headline">Smart Business Analytics Platform</h1>
+                <p class="login-subheadline">Access powerful AI-driven insights for your business data. Get real-time analytics, reports, and KPIs at your fingertips.</p>
+                <div class="login-features">
+                    <div class="login-feature">
+                        <div class="login-feature-icon">📊</div>
+                        <span>Real-time KPI Dashboard</span>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature-icon">🤖</div>
+                        <span>AI-Powered Analytics</span>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature-icon">📈</div>
+                        <span>Instant Business Reports</span>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature-icon">🔒</div>
+                        <span>Secure Data Access</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-card">
+                <div class="login-card-header">
+                    <img src="https://static.wixstatic.com/media/a6009c_6918568cd3074a79a9a9f9fbf7c36e81~mv2.jpg/v1/fill/w_230,h_188,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YOUTUBE%20LOGO.jpg" alt="Logo" class="login-card-logo">
+                    <h2 class="login-card-title">Welcome Back</h2>
+                    <p class="login-card-subtitle">Sign in to access your analytics dashboard</p>
+                </div>
+                
+                <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+                    <div class="login-error" id="login-error">
+                        <span>⚠️</span>
+                        <span id="login-error-text">Invalid username or password</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" class="form-input" id="username" placeholder="Enter your username" required autocomplete="username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" class="form-input" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="login-btn">
+                        <div class="login-btn-spinner"></div>
+                        <span class="login-btn-text">Sign In</span>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p class="login-footer-text">Powered by <a href="#">ALMOTAKAMEL AI</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CHATBOT APP -->
+    <!-- ============================================================ -->
+    <div class="app-container" id="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="toggle-btn" onclick="toggleSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </div>
+            
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="https://static.wixstatic.com/media/a6009c_6918568cd3074a79a9a9f9fbf7c36e81~mv2.jpg/v1/fill/w_230,h_188,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YOUTUBE%20LOGO.jpg" alt="Logo" class="logo-img">
+                    <div class="logo-text">ALMOTAKAMEL</div>
+                </div>
+                <div class="tagline">Smart Business Analytics</div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Menu</div>
+                <div class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="nav-text">Chat</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span class="user-name" id="user-display-name">User</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span class="logout-text">Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="chat-header">
+                <div class="chat-title">
+                    <h2>Analytics Assistant</h2>
+                    <div class="status-indicator" id="header-status">
+                        <div class="status-dot"></div>
+                        <span id="header-status-text">Ready</span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="action-btn" onclick="newChat()" title="New Chat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14m-7-7h14"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- KPIs Section -->
+            <div class="kpis-container" id="kpis-container">
+                <div class="kpis-header">
+                    <span>📊</span>
+                    <span>مؤشرات الأداء المتاحة | Available KPIs</span>
+                    <button class="kpis-toggle" onclick="toggleKPIs()" title="Toggle KPIs">
+                        <span id="kpis-toggle-icon">▼</span>
+                    </button>
+                </div>
+                <div class="kpis-grid" id="kpis-grid">
+                    <div class="kpi-card" onclick="sendKPI('top_10_customers')"><div class="kpi-icon">👥</div><div class="kpi-info"><div class="kpi-name-ar">أكبر 10 عملاء</div><div class="kpi-name-en">Top 10 Customers</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('top_10_products')"><div class="kpi-icon">📦</div><div class="kpi-info"><div class="kpi-name-ar">أكبر 10 منتجات</div><div class="kpi-name-en">Top 10 Products</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('total_sales_ytd')"><div class="kpi-icon">💰</div><div class="kpi-info"><div class="kpi-name-ar">إجمالي المبيعات</div><div class="kpi-name-en">Total Sales YTD</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('branch_performance')"><div class="kpi-icon">🏢</div><div class="kpi-info"><div class="kpi-name-ar">أداء الفروع</div><div class="kpi-name-en">Branch Performance</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_Area')"><div class="kpi-icon">🗺️</div><div class="kpi-info"><div class="kpi-name-ar">مبيعات حسب المنطقة</div><div class="kpi-name-en">Sales by Area</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('returns_rate')"><div class="kpi-icon">↩️</div><div class="kpi-info"><div class="kpi-name-ar">نسبة المرتجعات</div><div class="kpi-name-en">Returns Rate</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('revenue_trends')"><div class="kpi-icon">📈</div><div class="kpi-info"><div class="kpi-name-ar">اتجاهات المبيعات</div><div class="kpi-name-en">Revenue Trends</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('product_categories')"><div class="kpi-icon">🏷️</div><div class="kpi-info"><div class="kpi-name-ar">فئات المنتجات</div><div class="kpi-name-en">Product Categories</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_city')"><div class="kpi-icon">🏙️</div><div class="kpi-info"><div class="kpi-name-ar">المبيعات حسب المدينة</div><div class="kpi-name-en">Sales by City</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_sector')"><div class="kpi-icon">🏭</div><div class="kpi-info"><div class="kpi-name-ar">المبيعات حسب القطاع</div><div class="kpi-name-en">Sales by Sector</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_rep1')"><div class="kpi-icon">👤</div><div class="kpi-info"><div class="kpi-name-ar">مبيعات المندوب (مستوى 1)</div><div class="kpi-name-en">Sales by Rep (Level 1)</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_rep2')"><div class="kpi-icon">👤</div><div class="kpi-info"><div class="kpi-name-ar">مبيعات المندوب (مستوى 2)</div><div class="kpi-name-en">Sales by Rep (Level 2)</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('sales_by_rep3')"><div class="kpi-icon">👤</div><div class="kpi-info"><div class="kpi-name-ar">مبيعات المندوب (مستوى 3)</div><div class="kpi-name-en">Sales by Rep (Level 3)</div></div></div>
+                    <div class="kpi-card" onclick="sendKPI('collection_by_customer')"><div class="kpi-icon">💳</div><div class="kpi-info"><div class="kpi-name-ar">التحصيل حسب العميل</div><div class="kpi-name-en">Collection by Customer</div></div></div>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messages">
+                <div class="welcome-state" id="welcome-state">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h1 class="welcome-title">Welcome to ALMOTAKAMEL AI</h1>
+                    <p class="welcome-subtitle">Click any KPI above or type your question to get instant business insights!</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="message-input" 
+                        class="message-input" 
+                        placeholder="Ask about your business data..." 
+                        rows="1"
+                        oninput="autoResize(this)" 
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button class="send-btn" id="send-btn" onclick="sendMessage()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div class="toast" id="toast">
+        <span id="toast-message">Message</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // SECURE CONFIGURATION
+        // Only the Edge Function URL is stored here — NO API keys,
+        // NO database credentials, NO anon keys, NO webhook URLs.
+        // All secrets live server-side in the Edge Functions.
+        // ============================================================
+        const API_BASE = 'https://qbbuvrcmwmseiaauschu.supabase.co/functions/v1';
+        const LOGO_URL = 'https://static.wixstatic.com/media/a6009c_6918568cd3074a79a9a9f9fbf7c36e81~mv2.jpg/v1/fill/w_230,h_188,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YOUTUBE%20LOGO.jpg';
+        
+        // ============================================================
+        // SESSION — Token-based (no credentials stored)
+        // ============================================================
+        let currentUser = null; // { username, token, hasWebhook }
+        
+        // ============================================================
+        // DOM ELEMENTS
+        // ============================================================
+        const messagesContainer = document.getElementById('messages');
+        const messageInput = document.getElementById('message-input');
+        const welcomeState = document.getElementById('welcome-state');
+        const sendBtn = document.getElementById('send-btn');
+        const headerStatus = document.getElementById('header-status');
+        const headerStatusText = document.getElementById('header-status-text');
+        
+        let isProcessing = false;
+
+        // ============================================================
+        // SECURE LOGIN — Credentials sent to Edge Function, verified
+        // server-side with bcrypt. No passwords fetched to browser.
+        // ============================================================
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('login-btn');
+            const loginError = document.getElementById('login-error');
+            const loginErrorText = document.getElementById('login-error-text');
+            
+            loginError.classList.remove('show');
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth-login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Login failed. Please try again.');
+                }
+                
+                // Store session token only — NO password, NO webhook URL
+                currentUser = { 
+                    username: data.username, 
+                    token: data.token,
+                    hasWebhook: data.has_webhook
+                };
+                
+                showChatbot();
+                
+                if (!currentUser.hasWebhook) {
+                    showToast('⚠️ Service not configured. Contact administrator.', 'error');
+                } else {
+                    showToast('✅ Welcome, ' + currentUser.username + '!', 'success');
+                }
+                
+            } catch (error) {
+                loginErrorText.textContent = error.message || 'Login failed. Please try again.';
+                loginError.classList.add('show');
+            } finally {
+                loginBtn.classList.remove('loading');
+                loginBtn.disabled = false;
+            }
+        }
+        
+        async function handleLogout() {
+            // Deactivate session on server
+            if (currentUser?.token) {
+                try {
+                    await fetch(`${API_BASE}/auth-logout`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ token: currentUser.token })
+                    });
+                } catch (e) { /* logout best-effort */ }
+            }
+            currentUser = null;
+            showLoginPage();
+            showToast('👋 Logged out successfully');
+        }
+        
+        function showLoginPage() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('app-container').classList.remove('show');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('login-error').classList.remove('show');
+        }
+        
+        function showChatbot() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('app-container').classList.add('show');
+            
+            if (currentUser) {
+                document.getElementById('user-display-name').textContent = currentUser.username;
+                document.getElementById('user-avatar').textContent = currentUser.username.charAt(0).toUpperCase();
+            }
+            
+            if (!currentUser.hasWebhook) {
+                showNoWebhookMessage();
+            }
+        }
+        
+        function showNoWebhookMessage() {
+            const msg = document.createElement('div');
+            msg.className = 'no-webhook-msg';
+            msg.innerHTML = `
+                <h3>⚠️ Service Not Configured</h3>
+                <p>Your account is not yet configured. Please contact your administrator to complete the setup.</p>
+            `;
+            messagesContainer.innerHTML = '';
+            messagesContainer.appendChild(msg);
+        }
+
+        // ============================================================
+        // CHATBOT UI FUNCTIONS
+        // ============================================================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function toggleKPIs() {
+            const kpisGrid = document.getElementById('kpis-grid');
+            const toggleIcon = document.getElementById('kpis-toggle-icon');
+            kpisGrid.classList.toggle('collapsed');
+            toggleIcon.textContent = kpisGrid.classList.contains('collapsed') ? '▶' : '▼';
+        }
+
+        function autoResize(textarea) { 
+            textarea.style.height = 'auto'; 
+            textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px'; 
+            sendBtn.classList.toggle('active', textarea.value.trim().length > 0 && !isProcessing && currentUser?.hasWebhook);
+        }
+
+        function handleKeyDown(e) { 
+            if (e.key === 'Enter' && !e.shiftKey) { 
+                e.preventDefault(); 
+                sendMessage(); 
+            } 
+        }
+
+        function sendKPI(kpiId) {
+            if (!currentUser?.hasWebhook) {
+                showToast('⚠️ Service not configured', 'error');
+                return;
+            }
+            messageInput.value = kpiId;
+            autoResize(messageInput);
+            sendMessage();
+        }
+
+        function updateStatus(status, message) {
+            headerStatus.className = 'status-indicator';
+            if (status === 'connected') headerStatusText.textContent = 'Online';
+            else if (status === 'disconnected') { headerStatus.classList.add('offline'); headerStatusText.textContent = 'Offline'; }
+            else if (status === 'connecting') { headerStatus.classList.add('connecting'); headerStatusText.textContent = 'Connecting'; }
+            else if (status === 'processing') headerStatusText.textContent = 'Working...';
+        }
+
+        function showToast(msg, type = '') { 
+            const toast = document.getElementById('toast'); 
+            document.getElementById('toast-message').textContent = msg;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show'); 
+            setTimeout(() => toast.classList.remove('show'), 3000); 
+        }
+
+        function addMessage(text, type) {
+            const div = document.createElement('div');
+            div.className = 'message ' + type;
+            
+            const avatarContent = type === 'assistant' 
+                ? `<img src="${LOGO_URL}" alt="AI" style="width:100%;height:100%;object-fit:cover;">`
+                : (currentUser ? currentUser.username.charAt(0).toUpperCase() : 'U');
+            
+            div.innerHTML = `
+                <div class="message-avatar">${avatarContent}</div>
+                <div class="message-content">
+                    <div class="message-bubble">${text}</div>
+                    <div class="message-time">${new Date().toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'})}</div>
+                </div>
+            `;
+            messagesContainer.appendChild(div);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.id = 'typing'; 
+            div.className = 'message assistant';
+            div.innerHTML = `
+                <div class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg></div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <div class="typing-indicator">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(div);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTyping() { 
+            const typing = document.getElementById('typing'); 
+            if (typing) typing.remove(); 
+        }
+
+        function newChat() { 
+            messagesContainer.innerHTML = ''; 
+            messagesContainer.appendChild(welcomeState); 
+            welcomeState.style.display = 'flex'; 
+            showToast('New chat started'); 
+        }
+
+        // ============================================================
+        // SECURE CHAT — All requests go through the Edge Function.
+        // The browser never sees webhook URLs or API keys.
+        // ============================================================
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text || isProcessing) return;
+            
+            if (!currentUser?.hasWebhook) {
+                showToast('⚠️ Service not configured. Contact administrator.', 'error');
+                return;
+            }
+            
+            isProcessing = true;
+            sendBtn.classList.remove('active');
+            sendBtn.classList.add('loading');
+            updateStatus('processing', 'Working...');
+            
+            if (welcomeState) welcomeState.style.display = 'none';
+            
+            addMessage(DOMPurify.sanitize(text), 'user');
+            messageInput.value = ''; 
+            autoResize(messageInput);
+            showTyping();
+            
+            try {
+                const result = await sendRequest(text);
+                removeTyping();
+                
+                if (!isValidResponse(result)) {
+                    throw new Error('empty_response');
+                }
+                
+                const responseText = formatResponse(result);
+                addMessage(responseText, 'assistant');
+                updateStatus('connected', 'Online');
+
+            } catch (error) {
+                removeTyping();
+                
+                // Handle session expiry
+                if (error.message === 'SESSION_EXPIRED' || error.message === 'INVALID_SESSION') {
+                    currentUser = null;
+                    showLoginPage();
+                    showToast('Session expired. Please log in again.', 'error');
+                    return;
+                }
+                
+                addMessage(createErrorMessage(error), 'assistant');
+                updateStatus('disconnected', 'Error');
+            } finally {
+                isProcessing = false;
+                sendBtn.classList.remove('loading');
+                autoResize(messageInput);
+            }
+        }
+
+        // ============================================================
+        // SECURE API REQUEST — Goes through Edge Function proxy
+        // ============================================================
+        async function sendRequest(query) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 2100000); // 35 min timeout (n8n workflows can take 6-30 min)
+            
+            try {
+                const response = await fetch(`${API_BASE}/chat-proxy`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: currentUser.token,
+                        query: query
+                    }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (response.status === 401) {
+                    const errData = await response.json();
+                    throw new Error(errData.code || 'SESSION_EXPIRED');
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`server_error_${response.status}`);
+                }
+                
+                const contentType = response.headers.get('content-type') || '';
+                
+                if (contentType.includes('text/html')) {
+                    const html = await response.text();
+                    if (!html || html.trim().length < 50) {
+                        throw new Error('empty_response');
+                    }
+                    return { type: 'html', content: html };
+                }
+                
+                const text = await response.text();
+                
+                if (!text || text.trim() === '' || text.trim() === '{}' || text.trim() === '[]') {
+                    throw new Error('empty_response');
+                }
+                
+                try {
+                    const json = JSON.parse(text);
+                    if (json.error || json.status === 'error') {
+                        throw new Error('workflow_error');
+                    }
+                    return json;
+                } catch (e) {
+                    if (e.message === 'workflow_error') throw e;
+                    if (text.includes('<html') || text.includes('<!DOCTYPE') || text.includes('<div')) {
+                        return { type: 'html', content: text };
+                    }
+                    return { type: 'text', content: text };
+                }
+            } catch (error) {
+                clearTimeout(timeoutId);
+                if (error.name === 'AbortError') {
+                    throw new Error('timeout');
+                }
+                throw error;
+            }
+        }
+
+        // ============================================================
+        // RESPONSE VALIDATION
+        // ============================================================
+        function isValidResponse(result) {
+            if (!result) return false;
+            if (result.type === 'empty') return false;
+            if (result.type === 'error') return false;
+            if (result.type === 'html' && result.content) {
+                const content = result.content.trim();
+                if (content.length < 50) return false;
+                if (content.includes('error') && content.length < 200) return false;
+            }
+            if (result.output === '' || result.response === '' || result.message === '') return false;
+            if (result.output === null || result.response === null) return false;
+            return true;
+        }
+
+        // ============================================================
+        // RESPONSE FORMATTING — With XSS sanitization
+        // ============================================================
+        function formatResponse(result) {
+            if (!result) return createErrorMessage({ message: 'empty_response' });
+            
+            if (result.type === 'html' && result.content) {
+                return createHTMLViewer(result.content);
+            }
+            
+            if (result.type === 'text') {
+                return DOMPurify.sanitize(result.content.replace(/\n/g, '<br>'));
+            }
+            
+            if (Array.isArray(result)) {
+                result = result[0] || {};
+            }
+            
+            if (result.output) return formatText(result.output);
+            if (result.response) return formatText(result.response);
+            if (result.message) return formatText(result.message);
+            if (result.text) return formatText(result.text);
+            if (result.content) return formatText(result.content);
+            if (result.data) {
+                if (typeof result.data === 'string') return formatText(result.data);
+                if (result.data.html_content) return createHTMLViewer(result.data.html_content);
+                return formatJSON(result.data);
+            }
+            
+            return formatJSON(result);
+        }
+        
+        function formatText(text) {
+            if (typeof text !== 'string') return formatJSON(text);
+            return DOMPurify.sanitize(text.replace(/\n/g, '<br>'));
+        }
+        
+        function formatJSON(data) {
+            const escaped = DOMPurify.sanitize(JSON.stringify(data, null, 2));
+            return `<pre style="background:#f4f4f5;padding:12px;border-radius:8px;font-size:11px;overflow:auto;max-height:300px;">${escaped}</pre>`;
+        }
+        
+        function createHTMLViewer(html) {
+            const id = 'html-' + Date.now();
+            window.htmlReports = window.htmlReports || {};
+            window.htmlReports[id] = html;
+            
+            return `
+                <div style="border:2px solid var(--orange-500);border-radius:12px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg, var(--orange-500), var(--orange-600));color:white;padding:16px;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <img src="${LOGO_URL}" alt="ALMOTAKAMEL" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
+                            <div>
+                                <div style="font-weight:700;font-size:16px;">Report Generated!</div>
+                                <div style="font-size:12px;opacity:0.9;">Your analytics report is ready</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding:16px;background:var(--gray-50);">
+                        <button onclick="downloadReport('${id}')" style="width:100%;padding:14px;background:var(--orange-500);color:white;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;">
+                            📥 Download Report
+                        </button>
+                        <button onclick="togglePreview('${id}')" style="width:100%;padding:14px;background:white;color:var(--gray-700);border:2px solid var(--gray-200);border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
+                            👁️ Preview Report
+                        </button>
+                        <div id="preview-${id}" style="display:none;margin-top:12px;">
+                            <iframe id="iframe-${id}" sandbox="allow-same-origin" style="width:100%;height:400px;border:1px solid var(--gray-200);border-radius:8px;background:white;"></iframe>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function downloadReport(id) {
+            const html = window.htmlReports[id];
+            if (!html) return showToast('Report not found', 'error');
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ALMOTAKAMEL_Report_' + new Date().toISOString().slice(0,10) + '.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📥 Downloaded!', 'success');
+        }
+        
+        function togglePreview(id) {
+            const preview = document.getElementById(`preview-${id}`);
+            const iframe = document.getElementById(`iframe-${id}`);
+            if (preview.style.display === 'none') {
+                preview.style.display = 'block';
+                iframe.srcdoc = window.htmlReports[id];
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+        
+        function createErrorMessage(error) {
+            let title = 'Request Failed';
+            let message = 'Something went wrong. Please try again.';
+            let suggestion = 'Try asking your question again.';
+            
+            const errorType = error.message || String(error);
+            
+            if (errorType === 'empty_response' || errorType.includes('empty')) {
+                title = 'No Data Received';
+                message = 'The system could not process your request.';
+                suggestion = 'Please try asking the same question again.';
+            } else if (errorType === 'timeout') {
+                title = 'Request Timeout';
+                message = 'The request took too long to complete.';
+                suggestion = 'Please try again. The system might be busy.';
+            } else if (errorType === 'workflow_error') {
+                title = 'Processing Error';
+                message = 'There was an error processing your request.';
+                suggestion = 'Please try asking your question in a different way.';
+            } else if (errorType.includes('server_error')) {
+                title = 'Service Unavailable';
+                message = 'The service is temporarily unavailable.';
+                suggestion = 'Please try again in a few moments.';
+            } else if (errorType.includes('NetworkError') || errorType.includes('Failed to fetch')) {
+                title = 'Connection Error';
+                message = 'Could not connect to the service.';
+                suggestion = 'Please check your internet connection and try again.';
+            }
+            
+            return `
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                        <span style="font-size:20px;">⚠️</span>
+                        <strong style="color:#dc2626;">${DOMPurify.sanitize(title)}</strong>
+                    </div>
+                    <p style="color:#991b1b;margin-bottom:12px;">${DOMPurify.sanitize(message)}</p>
+                    <p style="color:#7f1d1d;font-size:13px;padding:10px;background:#fee2e2;border-radius:8px;">
+                        💡 <strong>Suggestion:</strong> ${DOMPurify.sanitize(suggestion)}
+                    </p>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => { 
+            showLoginPage();
+        });
+    </script>
+</body>
+</html>
